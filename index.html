@@ -1442,5 +1442,99 @@ init();
 
 <p>GAGNEO — Version juridique provisoire.</p>
 </section>
+  
+<style>
+#gagneo-footer {
+  background: #101010;
+  color: #d4af37;
+  text-align: center;
+  padding: 28px 12px;
+  border-top: 1px solid #514329;
+}
+#gagneo-footer h2 {
+  color: #d4af37;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+#gagneo-footer button {
+  background: transparent;
+  border: none;
+  color: #d4af37;
+  font-size: 13px;
+  padding: 8px 5px;
+  cursor: pointer;
+}
+#gagneo-footer p {
+  color: #999;
+  font-size: 11px;
+  margin-top: 20px;
+}
+</style>
+
+<footer id="gagneo-footer">
+  <h2>GAGNEO</h2>
+  <div>
+    <button onclick="ouvrirJuridique('CGU')">CGU</button> ·
+    <button onclick="ouvrirJuridique('CGV')">CGV</button> ·
+    <button onclick="ouvrirJuridique('mentions')">Mentions légales</button>
+  </div>
+  <div>
+    <button onclick="ouvrirJuridique('confidentialité')">Confidentialité</button> ·
+    <button onclick="ouvrirJuridique('cookies')">Cookies</button> ·
+    <button onclick="ouvrirJuridique('charte')">Charte Pro</button>
+  </div>
+  <p>© 2026 GAGNEO — Tous droits réservés</p>
+</footer>
+
+<script>
+(function () {
+  const sections = Array.from(
+    document.querySelectorAll('section')
+  );
+
+  const juridique = sections.reverse().find(
+    s => Array.from(s.querySelectorAll('summary'))
+      .some(x => x.textContent.toLowerCase().includes('charte'))
+  );
+
+  if (!juridique) return;
+
+  juridique.hidden = true;
+
+  window.ouvrirJuridique = function(mot) {
+    const blocs = Array.from(
+      juridique.querySelectorAll('details')
+    );
+
+    const cible = blocs.find(b => {
+      const titre = b.querySelector('summary');
+      return titre && titre.textContent
+        .toLowerCase().includes(mot.toLowerCase());
+    });
+
+    if (!cible) {
+      juridique.hidden = false;
+      juridique.scrollIntoView({behavior: 'smooth'});
+      return;
+    }
+
+    const fermer = !juridique.hidden && cible.open;
+
+    blocs.forEach(b => {
+      b.open = false;
+      b.hidden = true;
+    });
+
+    juridique.hidden = fermer;
+
+    if (!fermer) {
+      cible.hidden = false;
+      cible.open = true;
+      cible.scrollIntoView({behavior: 'smooth'});
+    }
+  };
+})();
+</script>
+
 </body>
 </html>
